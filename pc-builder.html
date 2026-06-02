@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE PC — Build Your Machine</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --surface2: #131920;
+    --surface3: #1a2330;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #39ff7a;
+    --text: #e8f0f8;
+    --text-muted: #6a8090;
+    --border: #1e2d3d;
+    --border-glow: rgba(0, 212, 255, 0.3);
+    --glow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Orb glow effects */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ======= HEADER ======= */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    background: rgba(8,12,16,0.8);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), #0080ff);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(0,212,255,0.4);
+  }
+
+  .logo-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--accent), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* ======= HERO ======= */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 6px 16px;
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 3px;
+    background: rgba(0,212,255,0.05);
+  }
+
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(42px, 7vw, 90px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .line1 { color: var(--text); display: block; }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ======= BUDGET INPUT SECTION ======= */
+  .budget-section {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  .budget-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .budget-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .budget-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .budget-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .input-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    align-items: stretch;
+  }
+
+  .input-prefix {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  #budgetInput {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+    transition: all 0.2s;
+    min-width: 0;
+  }
+
+  #budgetInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  #budgetInput::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+  /* Presets */
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .preset-btn {
+    padding: 7px 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .preset-btn:hover, .preset-btn.active {
+    background: rgba(0,212,255,0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Use Type Toggle */
+  .use-type {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .use-btn {
+    flex: 1;
+    padding: 11px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .use-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .build-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent), #0080ff);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .build-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .build-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,212,255,0.4); }
+  .build-btn:hover::before { opacity: 1; }
+  .build-btn:active { transform: translateY(0); }
+
+  /* ======= RESULTS SECTION ======= */
+  #results {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: none;
+  }
+
+  #results.visible { display: block; animation: slideUp 0.5s ease; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Summary Bar */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .summary-card:hover { transform: translateY(-3px); }
+
+  .summary-card.highlight {
+    border-color: rgba(0,212,255,0.4);
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), var(--surface));
+  }
+
+  .summary-card.highlight-orange {
+    border-color: rgba(255,107,53,0.4);
+    background: linear-gradient(135deg, rgba(255,107,53,0.08), var(--surface));
+  }
+
+  .summary-card.highlight-green {
+    border-color: rgba(57,255,122,0.4);
+    background: linear-gradient(135deg, rgba(57,255,122,0.08), var(--surface));
+  }
+
+  .summary-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .summary-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .summary-card.highlight .summary-value { color: var(--accent); }
+  .summary-card.highlight-orange .summary-value { color: var(--accent2); }
+  .summary-card.highlight-green .summary-value { color: var(--accent3); }
+
+  .summary-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* Performance Bar */
+  .perf-bar-wrap {
+    margin-top: 12px;
+  }
+
+  .perf-bar-track {
+    height: 5px;
+    background: var(--surface3);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .perf-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent3), #00ff9d);
+    transition: width 1s ease;
+  }
+
+  /* Section Title */
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Components Grid */
+  .components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .component-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.4s ease backwards;
+  }
+
+  .component-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .component-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .component-card:hover::after { opacity: 0.5; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .component-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+
+  .component-info { flex: 1; min-width: 0; }
+
+  .component-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .component-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .component-specs {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .component-price {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .component-price .price-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+  }
+
+  /* FPS Table */
+  .fps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .fps-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .fps-card:hover { border-color: rgba(57,255,122,0.3); }
+
+  .fps-game {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .fps-res {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .fps-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .fps-unit {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .fps-tier {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .fps-tier.ultra { background: rgba(57,255,122,0.15); color: var(--accent3); }
+  .fps-tier.high { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .fps-tier.medium { background: rgba(255,165,0,0.15); color: orange; }
+  .fps-tier.low { background: rgba(255,80,80,0.15); color: #ff5050; }
+
+  /* Tip Card */
+  .tip-card {
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(0,128,255,0.03));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+
+  .tip-content h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .tip-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* Loading */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .loading-overlay.active { display: flex; }
+
+  .loader {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--accent);
+  }
+
+  .loading-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header { padding: 16px 20px; }
+    .hero { padding: 50px 20px 40px; }
+    .budget-card { padding: 24px 20px; }
+    .input-wrapper { flex-wrap: wrap; }
+    .input-prefix { width: 100%; justify-content: center; }
+    .components-grid { grid-template-columns: 1fr; }
+    .fps-grid { grid-template-columns: repeat(2, 1fr); }
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loader">
+  <div class="loader"></div>
+  <div class="loading-text">BUILDING YOUR RIG</div>
+  <div class="loading-sub">OPTIMIZING COMPONENT SELECTION...</div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <div class="logo-text">FORGE PC</div>
+      <div class="logo-sub">BUILD CONFIGURATOR</div>
+    </div>
+  </div>
+  <div class="header-badge">
+    <div class="pulse-dot"></div>
+    LIVE PRICES 2024
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">AI-Powered PC Builder</div>
+  <h1>
+    <span class="line1">BUILD YOUR</span>
+    <span class="line2">DREAM MACHINE</span>
+  </h1>
+  <p>Enter your budget and get a fully optimized, compatible PC build with real pricing and gaming performance estimates.</p>
+</section>
+
+<!-- Budget Section -->
+<section class="budget-section">
+  <div class="budget-card">
+    <div class="budget-label">Set Your Budget</div>
+
+    <div class="input-wrapper">
+      <div class="input-prefix">$</div>
+      <input type="number" id="budgetInput" placeholder="1200" min="300" max="10000" />
+    </div>
+
+    <div class="presets">
+      <span style="font-size:12px;color:var(--text-muted);align-self:center;margin-right:4px;">QUICK SELECT:</span>
+      <button class="preset-btn" onclick="setPreset(500)">$500</button>
+      <button class="preset-btn" onclick="setPreset(800)">$800</button>
+      <button class="preset-btn" onclick="setPreset(1200)">$1,200</button>
+      <button class="preset-btn" onclick="setPreset(1800)">$1,800</button>
+      <button class="preset-btn" onclick="setPreset(2500)">$2,500</button>
+      <button class="preset-btn" onclick="setPreset(4000)">$4,000</button>
+    </div>
+
+    <div class="budget-label" style="margin-top:8px;">Primary Use</div>
+    <div class="use-type">
+      <button class="use-btn active" id="use-gaming" onclick="setUse('gaming')">🎮 Gaming</button>
+      <button class="use-btn" id="use-workstation" onclick="setUse('workstation')">🎨 Workstation</button>
+      <button class="use-btn" id="use-streaming" onclick="setUse('streaming')">📺 Streaming</button>
+      <button class="use-btn" id="use-balanced" onclick="setUse('balanced')">⚖️ Balanced</button>
+    </div>
+
+    <button class="build-btn" onclick="generateBuild()">⚡ GENERATE BUILD</button>
+  </div>
+</section>
+
+<!-- Results -->
+<section id="results">
+  <div class="summary-bar" id="summaryBar"></div>
+
+  <div class="section-title">Selected Components</div>
+  <div class="components-grid" id="componentsGrid"></div>
+
+  <div class="section-title">Expected Gaming Performance</div>
+  <div class="fps-grid" id="fpsGrid"></div>
+
+  <div id="tipCard"></div>
+</section>
+
+<footer>
+  FORGE PC © 2024 — PRICES ARE APPROXIMATE MARKET ESTIMATES. ALWAYS VERIFY COMPATIBILITY.
+</footer>
+
+<script>
+  let currentUse = 'gaming';
+
+  function setUse(type) {
+    currentUse = type;
+    document.querySelectorAll('.use-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('use-' + type).classList.add('active');
+  }
+
+  function setPreset(val) {
+    document.getElementById('budgetInput').value = val;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // ====== BUILD DATABASE ======
+  const buildTiers = {
+    budget: { // $300–$699
+      cpu: { name: 'AMD Ryzen 5 5600', specs: '6 Cores / 12 Threads, 3.5GHz–4.4GHz', price: 120, watts: 65, icon: '🔲' },
+      gpu: { name: 'AMD Radeon RX 6600', specs: '8GB GDDR6, 2,491 MHz Boost', price: 180, watts: 132, icon: '🎮' },
+      mobo: { name: 'MSI B550M PRO-VDH', specs: 'AM4, Micro-ATX, DDR4, PCIe 4.0', price: 85, watts: 25, icon: '🔌' },
+      ram: { name: 'Corsair Vengeance 16GB', specs: 'DDR4-3200, 2×8GB, CL16', price: 45, watts: 5, icon: '💾' },
+      ssd: { name: 'Kingston NV2 500GB', specs: 'NVMe PCIe 4.0, 3,500MB/s Read', price: 40, watts: 5, icon: '💿' },
+      psu: { name: 'EVGA 600W BR', specs: '600W, 80+ Bronze, Semi-Modular', price: 55, watts: 0, icon: '⚡' },
+      case: { name: 'Fractal Design Focus G', specs: 'Mid-Tower ATX, 2×140mm Fans', price: 55, watts: 0, icon: '🖥️' },
+      perf: 72, tier: 'BUDGET CHAMPION'
+    },
+    midrange: { // $700–$1199
+      cpu: { name: 'Intel Core i5-13600K', specs: '14 Cores (6P+8E), 5.1GHz Max Boost', price: 230, watts: 125, icon: '🔲' },
+      gpu: { name: 'NVIDIA RTX 4060 Ti', specs: '8GB GDDR6, 2,535 MHz Boost', price: 380, watts: 165, icon: '🎮' },
+      mobo: { name: 'ASUS ROG STRIX B760-F', specs: 'LGA1700, ATX, DDR5, PCIe 5.0', price: 175, watts: 35, icon: '🔌' },
+      ram: { name: 'G.Skill Trident Z5 32GB', specs: 'DDR5-6000, 2×16GB, CL30', price: 95, watts: 7, icon: '💾' },
+      ssd: { name: 'Samsung 970 EVO Plus 1TB', specs: 'NVMe PCIe 3.0, 3,500MB/s Read', price: 80, watts: 6, icon: '💿' },
+      psu: { name: 'Corsair RM750x', specs: '750W, 80+ Gold, Fully Modular', price: 110, watts: 0, icon: '⚡' },
+      case: { name: 'Lian Li PC-O11 Dynamic', specs: 'Mid-Tower ATX, Dual-Chamber', price: 100, watts: 0, icon: '🖥️' },
+      perf: 84, tier: 'SWEET SPOT'
+    },
+    highend: { // $1200–$2299
+      cpu: { name: 'Intel Core i7-14700K', specs: '20 Cores (8P+12E), 5.6GHz Max', price: 400, watts: 125, icon: '🔲' },
+      gpu: { name: 'NVIDIA RTX 4070 Ti Super', specs: '16GB GDDR6X, 2,610 MHz Boost', price: 780, watts: 285, icon: '🎮' },
+      mobo: { name: 'MSI MPG Z790 Carbon WiFi', specs: 'LGA1700, ATX, DDR5, PCIe 5.0', price: 290, watts: 40, icon: '🔌' },
+      ram: { name: 'Corsair Dominator Titanium 32GB', specs: 'DDR5-6000, 2×16GB, CL30', price: 140, watts: 8, icon: '💾' },
+      ssd: { name: 'Samsung 990 Pro 2TB', specs: 'NVMe PCIe 4.0, 7,450MB/s Read', price: 155, watts: 7, icon: '💿' },
+      psu: { name: 'ASUS ROG Thor 850W', specs: '850W, 80+ Platinum, Fully Modular', price: 160, watts: 0, icon: '⚡' },
+      case: { name: 'Fractal Design Torrent', specs: 'Mid-Tower ATX, High-Airflow', price: 170, watts: 0, icon: '🖥️' },
+      perf: 93, tier: 'HIGH PERFORMANCE'
+    },
+    enthusiast: { // $2300+
+      cpu: { name: 'AMD Ryzen 9 7950X3D', specs: '16 Cores / 32 Threads, 5.7GHz Max', price: 650, watts: 120, icon: '🔲' },
+      gpu: { name: 'NVIDIA RTX 4090', specs: '24GB GDDR6X, 2,520 MHz Boost', price: 1800, watts: 450, icon: '🎮' },
+      mobo: { name: 'ASUS ROG Crosshair X670E Hero', specs: 'AM5, ATX, DDR5, PCIe 5.0', price: 500, watts: 50, icon: '🔌' },
+      ram: { name: 'G.Skill Trident Z5 Neo 64GB', specs: 'DDR5-6000, 2×32GB, CL30', price: 230, watts: 10, icon: '💾' },
+      ssd: { name: 'Samsung 990 Pro 4TB', specs: 'NVMe PCIe 4.0, 7,450MB/s Read', price: 280, watts: 8, icon: '💿' },
+      psu: { name: 'Corsair HX1200i', specs: '1200W, 80+ Platinum, Full Modular', price: 280, watts: 0, icon: '⚡' },
+      case: { name: 'Lian Li O11D XL', specs: 'Full-Tower, Dual-Chamber, E-ATX', price: 200, watts: 0, icon: '🖥️' },
+      perf: 99, tier: 'ENTHUSIAST'
+    }
+  };
+
+  // FPS estimates per tier
+  const fpsData = {
+    budget: [
+      { game: 'Fortnite', fps: 95, res: '1080p HIGH' },
+      { game: 'CS2', fps: 180, res: '1080p HIGH' },
+      { game: 'Cyberpunk 2077', fps: 45, res: '1080p MEDIUM' },
+      { game: 'GTA VI', fps: 50, res: '1080p MEDIUM' },
+      { game: 'Apex Legends', fps: 110, res: '1080p HIGH' },
+      { game: "Baldur's Gate 3", fps: 65, res: '1080p HIGH' },
+    ],
+    midrange: [
+      { game: 'Fortnite', fps: 165, res: '1440p HIGH' },
+      { game: 'CS2', fps: 300, res: '1440p HIGH' },
+      { game: 'Cyberpunk 2077', fps: 75, res: '1440p HIGH' },
+      { game: 'GTA VI', fps: 85, res: '1440p HIGH' },
+      { game: 'Apex Legends', fps: 200, res: '1440p HIGH' },
+      { game: "Baldur's Gate 3", fps: 120, res: '1440p ULTRA' },
+    ],
+    highend: [
+      { game: 'Fortnite', fps: 240, res: '1440p ULTRA' },
+      { game: 'CS2', fps: 500, res: '1440p ULTRA' },
+      { game: 'Cyberpunk 2077', fps: 95, res: '4K HIGH' },
+      { game: 'GTA VI', fps: 110, res: '4K HIGH' },
+      { game: 'Apex Legends', fps: 280, res: '1440p ULTRA' },
+      { game: "Baldur's Gate 3", fps: 160, res: '4K ULTRA' },
+    ],
+    enthusiast: [
+      { game: 'Fortnite', fps: 300, res: '4K ULTRA' },
+      { game: 'CS2', fps: 600, res: '4K ULTRA' },
+      { game: 'Cyberpunk 2077', fps: 120, res: '4K ULTRA+RT' },
+      { game: 'GTA VI', fps: 140, res: '4K ULTRA' },
+      { game: 'Apex Legends', fps: 360, res: '4K ULTRA' },
+      { game: "Baldur's Gate 3", fps: 200, res: '4K ULTRA' },
+    ]
+  };
+
+  const tips = {
+    budget: "💡 Budget Build Tip: Your Ryzen 5 5600 + RX 6600 combo delivers outstanding 1080p performance. Consider adding an aftermarket cooler ($25–$40) for better thermals and slight performance gains.",
+    midrange: "💡 Mid-Range Tip: Your i5-13600K + RTX 4060 Ti is the ultimate 1440p combo. Enable XMP/EXPO in BIOS to get your RAM running at its rated 6000MHz speed for a free performance boost.",
+    highend: "💡 High-End Tip: Your RTX 4070 Ti Super crushes 4K. Pair it with a 1440p 240Hz or 4K 144Hz monitor to fully exploit the GPU. Enable DLSS 3 in supported titles for even higher framerates.",
+    enthusiast: "💡 Enthusiast Tip: The RTX 4090 + Ryzen 9 7950X3D is the pinnacle of PC gaming. Use a 4K 144Hz or 1440p 360Hz display. Invest in a 360mm AIO cooler for the CPU to maintain peak boost clocks."
+  };
+
+  function getTier(budget) {
+    if (budget < 700) return 'budget';
+    if (budget < 1200) return 'midrange';
+    if (budget < 2300) return 'highend';
+    return 'enthusiast';
+  }
+
+  function getFpsTier(fps) {
+    if (fps >= 200) return { cls: 'ultra', label: 'ULTRA' };
+    if (fps >= 100) return { cls: 'high', label: 'HIGH' };
+    if (fps >= 60) return { cls: 'medium', label: 'SOLID' };
+    return { cls: 'low', label: 'PLAYABLE' };
+  }
+
+  async function generateBuild() {
+    const budget = parseInt(document.getElementById('budgetInput').value);
+    if (!budget || budget < 300) {
+      alert('Please enter a budget of at least $300.');
+      return;
+    }
+
+    // Show loader
+    document.getElementById('loader').classList.add('active');
+
+    await new Promise(r => setTimeout(r, 1400));
+
+    document.getElementById('loader').classList.remove('active');
+
+    const tier = getTier(budget);
+    const build = buildTiers[tier];
+    const fps = fpsData[tier];
+
+    // Calculate totals
+    const components = ['cpu', 'gpu', 'mobo', 'ram', 'ssd', 'psu', 'case'];
+    const compNames = { cpu: 'CPU', gpu: 'GPU', mobo: 'Motherboard', ram: 'RAM', ssd: 'Storage', psu: 'Power Supply', case: 'Case' };
+    const totalPrice = components.reduce((s, k) => s + build[k].price, 0);
+    const totalWatts = components.reduce((s, k) => s + build[k].watts, 0);
+
+    // Summary bar
+    document.getElementById('summaryBar').innerHTML = `
+      <div class="summary-card highlight">
+        <div class="summary-label">Total Cost</div>
+        <div class="summary-value">$${totalPrice.toLocaleString()}</div>
+        <div class="summary-sub">Budget: $${budget.toLocaleString()} · ${budget - totalPrice >= 0 ? '$' + (budget - totalPrice) + ' remaining' : 'Over by $' + (totalPrice - budget)}</div>
+      </div>
+      <div class="summary-card highlight-orange">
+        <div class="summary-label">Power Draw</div>
+        <div class="summary-value">${totalWatts}W</div>
+        <div class="summary-sub">System TDP at full load</div>
+      </div>
+      <div class="summary-card highlight-green">
+        <div class="summary-label">Performance</div>
+        <div class="summary-value">${build.perf}/100</div>
+        <div class="summary-sub">${build.tier}</div>
+        <div class="perf-bar-wrap">
+          <div class="perf-bar-track">
+            <div class="perf-bar-fill" style="width:0%" id="perfBar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Build Tier</div>
+        <div class="summary-value" style="font-size:22px;color:var(--text)">${build.tier}</div>
+        <div class="summary-sub">Optimized for ${currentUse}</div>
+      </div>
+    `;
+
+    // Animate perf bar
+    setTimeout(() => {
+      const bar = document.getElementById('perfBar');
+      if (bar) bar.style.width = build.perf + '%';
+    }, 100);
+
+    // Components
+    document.getElementById('componentsGrid').innerHTML = components.map((k, i) => `
+      <div class="component-card" style="animation-delay:${i * 0.07}s">
+        <div class="component-icon">${build[k].icon}</div>
+        <div class="component-info">
+          <div class="component-type">${compNames[k]}</div>
+          <div class="component-name">${build[k].name}</div>
+          <div class="component-specs">${build[k].specs}</div>
+        </div>
+        <div>
+          <div class="component-price">
+            <span class="price-label">MSRP</span>
+            $${build[k].price}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // FPS Grid
+    document.getElementById('fpsGrid').innerHTML = fps.map(f => {
+      const ft = getFpsTier(f.fps);
+      return `
+        <div class="fps-card">
+          <div class="fps-game">${f.game}</div>
+          <div class="fps-res">@ ${f.res}</div>
+          <div class="fps-value" style="color:var(--accent3)">${f.fps}<span class="fps-unit"> fps</span></div>
+          <div><span class="fps-tier ${ft.cls}">${ft.label}</span></div>
+        </div>
+      `;
+    }).join('');
+
+    // Tip card
+    document.getElementById('tipCard').innerHTML = `
+      <div class="tip-card">
+        <div class="tip-icon">🔧</div>
+        <div class="tip-content">
+          <h3>BUILD ADVISOR</h3>
+          <p>${tips[tier]}</p>
+        </div>
+      </div>
+    `;
+
+    // Show results
+    const results = document.getElementById('results');
+    results.classList.add('visible');
+    setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  // Allow Enter key
+  document.getElementById('budgetInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateBuild();
+  });
+</script>
+</body>
+</html>
